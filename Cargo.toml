@@ -2,6 +2,14 @@
 name = "maven-version-range"
 version = "0.1.0"
 edition = "2024"
+authors = ["misaka10987 <misaka10987@outlook.com>"]
+description = "Library for Maven Version Range Standard."
+documentation = "https://github.com/misaka10987/maven-version-range"
+homepage = "https://github.com/misaka10987/maven-version-range"
+repository = "https://github.com/misaka10987/maven-version-range"
+readme = "README.md"
+keywords = ["maven", "version", "range", "maven-version-range", "java"]
+license = "MIT"
 
 [dependencies]
 anyhow = "1.0.103"
