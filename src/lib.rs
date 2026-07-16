@@ -71,7 +71,8 @@ impl FromStr for MavenVersionRange {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         if !s.contains("(") && !s.contains("[") {
-            return Ok(Self::GE(s.into()));
+            ensure!(!s.contains(","), "comma in version number: {s}");
+            return Ok(Self::Soft(s.into()));
         }
 
         let left = s
@@ -168,7 +169,7 @@ mod test {
     fn parsing() {
         let mut data = vec![];
 
-        data.push(("1.0", MavenVersionRange::GE("1.0".into())));
+        data.push(("1.0", MavenVersionRange::Soft("1.0".into())));
         data.push(("(,1.0]", MavenVersionRange::LE("1.0".into())));
         data.push(("(,1.0)", MavenVersionRange::LT("1.0".into())));
         data.push(("[1.0]", MavenVersionRange::Exact("1.0".into())));
@@ -199,7 +200,11 @@ mod test {
 
         for (s, v) in data {
             eprintln!("Test parsing {s}");
-            assert_eq!(v, s.parse().unwrap());
+
+            let parsed = s.parse().unwrap();
+
+            assert_eq!(v, parsed);
+            assert_eq!(s, parsed.to_string());
         }
     }
 }
