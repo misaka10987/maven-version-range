@@ -1,3 +1,4 @@
+mod cmp;
 mod parse;
 
 #[derive(Clone, PartialEq, Eq, Debug)]
