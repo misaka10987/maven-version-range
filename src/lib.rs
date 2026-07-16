@@ -1,5 +1,7 @@
 mod cmp;
 mod parse;
+#[cfg(feature = "semver")]
+mod semver;
 
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum MavenVersionRange {
